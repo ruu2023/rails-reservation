@@ -1,3 +1,25 @@
-<%# ユーザーIDと年月（例: "events_user_1_month_2026-05"）ごとに固有のチャンネルを開く %>
-<%= turbo_stream_from "events_user_#{current_user.id}_month_#{@start_date.strftime('%Y-%m')}" %>
-<%= render "events/calendar", events: @events %>
+<%# app/views/events/index.html.erb %>
+<%
+  # 今年と来年の祝日データをあらかじめハッシュ化してJSに安全に渡します
+  start_date = Date.today.beginning_of_year
+  end_date = Date.today.next_year.end_of_year
+  holidays_json = HolidayJp.between(start_date, end_date).map { |h| [h.date.to_s, h.name] }.to_h.to_json
+%>
+<% # 🚀 変更点：data-calendar-holidays-value を追加 %>
+<div data-controller="calendar" 
+     data-calendar-url-value="<%= events_path(format: :json) %>" 
+     data-calendar-holidays-value="<%= holidays_json %>"
+     <%# 🚀 追加：リリースノートを表示したい期限（この日を過ぎると自動で消えます） %>
+     data-calendar-release-note-until-value="2026-05-19"
+     <%# 🚀 追加：アイコンをクリックした時に出したいメッセージ %>
+     data-calendar-release-note-message-value="version 1.1:リアルタイム更新追加"
+     data-turbo-frame="modal" 
+     class="h-screen md:p-4 p-0 flex flex-col bg-white">
+  <div id="calendar-stream-container" data-action="turbo:before-stream-render@document->calendar#refresh">
+    <%= turbo_stream_from "events_user_#{current_user.id}" %>
+  </div>
+  <div class="flex-1 min-h-0 overflow-x-auto w-full">
+    <div id="calendar-root" class="h-full min-w-[650px] md:min-w-0"></div>
+  </div>
+</div>
+<%= turbo_frame_tag "modal" %>

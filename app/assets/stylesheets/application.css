@@ -29,3 +29,180 @@
 .custom-scrollbar:hover::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.2);
 }
+
+/* FullCalendar全体の文字サイズとヘッダーの余白調整 */
+.fc {
+  font-size: 14px; /* 全体的に少し文字を締める */
+}
+
+/* 🚀 月表示・ボタンがあるヘッダーエリアの隙間を狭くする */
+.fc .fc-toolbar {
+  margin-bottom: 0.5rem !important; /* カレンダーとの隙間を詰める */
+  padding: 0.5rem 0.75rem 0 0.75rem; /* 上下のパディングをタイトに */
+}
+
+/* 「2026年5月」の文字サイズをスマホに合わせて少しコンパクトに */
+.fc .fc-toolbar-title {
+  font-size: 1.25rem !important;
+  font-weight: 700;
+}
+
+/* ボタン類のサイズも少しだけタイトに（お好みで） */
+.fc .fc-button {
+  padding: 0.25rem 0.5rem !important;
+  font-size: 0.875rem !important;
+}
+
+/* 横スクロール時、スクロールバーの見た目を滑らかにする（任意） */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 時間表示 */
+.fc-event-time {
+  display: none;
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalContentBounceIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* アニメーション用のカスタムユーティリティ */
+.animate-backdrop {
+  animation: backdropFadeIn 0.18s ease-out forwards;
+}
+
+.animate-modal-card {
+  animation: modalContentBounceIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)
+    forwards;
+}
+
+/* 🚀 土曜日の曜日（ヘッダー）と日付の数字を青にする */
+.fc-day-sat .fc-col-header-cell-cushion,
+.fc-day-sat .fc-daygrid-day-number {
+  color: #2563eb !important; /* Tailwindの blue-600 */
+}
+
+/* 🚀 お好みで：土曜日のマスの背景をほんのり薄い青にする場合 */
+.fc-day-sat {
+  background-color: #eff6ff !important; /* Tailwindの blue-50 */
+}
+
+/* 🚀 日曜日の曜日（ヘッダー）と日付の数字を赤にする */
+.fc-day-sun .fc-col-header-cell-cushion,
+.fc-day-sun .fc-daygrid-day-number {
+  color: #ef4444 !important; /* Tailwind の red-500 */
+}
+
+/* 日曜日のマスの背景をほんのり薄赤にする（カレンダー全体にメリハリが出ます） */
+.fc-day-sun {
+  background-color: #fef2f2 !important; /* Tailwind の red-50 */
+}
+
+/* 🚀 JS側でマウントした祝日名テキストのデザイン */
+.calendar-holiday-name {
+  color: #ef4444 !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 祝日の日付の数字も赤く上書きする */
+.text-red-active {
+  color: #ef4444 !important;
+}
+
+/* 祝日のマスの背景も、日曜日と同じ薄赤に同期させる */
+.is-holiday {
+  background-color: #fef2f2 !important;
+}
+
+@keyframes eventPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* FullCalendarのイベント要素全体にアニメーションを適用 */
+.fc-event {
+  animation: eventPopIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  /* 念のためアニメーション開始前のチラつきを防止 */
+  backface-visibility: hidden;
+}
+
+/* 🚀 タイトル全体の配置（文字の下端を揃える） */
+.fc .fc-toolbar-title {
+  display: flex !important;
+  align-items: baseline !important; /* 👈 これで文字の下端がピシッと揃います */
+  gap: 12px !important; /* 「5月」と「2026」の間のスキマ */
+}
+
+/* 「5月」の大文字・太字デザイン */
+.calendar-title-month {
+  font-size: 2rem !important; /* ガツンと大きく */
+  font-weight: 800 !important; /* 極太 */
+  color: #1e293b !important; /* 画像のようなお洒落で濃いチャコールグレー */
+}
+
+/* 「2026」の小文字・薄薄デザイン */
+.calendar-title-year {
+  font-size: 1.5rem !important; /* 5月より一回り小さく */
+  font-weight: 400 !important; /* 線の太さは細め */
+  color: #9ca3af !important; /* 洗練されたライトグレー */
+}
+
+/* 📱 スマホ（画面幅が狭いとき）は少しだけ文字を縮小して整える */
+@media (max-width: 767px) {
+  .calendar-title-month {
+    font-size: 1.6rem !important;
+  }
+  .calendar-title-year {
+    font-size: 1.2rem !important;
+  }
+}
+
+/* 🚀 リリースノート (i) ボタンのスタイリング */
+.calendar-info-btn {
+  margin-left: 8px;
+  color: #3b82f6; /* Tailwind の blue-500 */
+  font-size: 1.25rem; /* 押しやすい丁度いいサイズ */
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+
+/* ホバーした時にピコッと大きくなって色が変わる演出 */
+.calendar-info-btn:hover {
+  transform: scale(1.15);
+  color: #1d4ed8; /* Tailwind の blue-700 */
+}
